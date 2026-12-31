@@ -419,7 +419,9 @@ button.mb32-rival-row:hover{background:#242628}.mb32-rival-row[aria-disabled=tru
 /* mb-v60-inicio.css */
 /* =MB= V60: negro, titulos grandes, tarjetas rectas y dorado */
 :root{--bg:#08090b;--panel:#111417;--panel2:#17191b;--line:#252729;--muted:#a3a9ae;--txt:#efece4;--accent:#e7bc64}
-html,body{background:#08090b!important}body{color:var(--txt)}
+html,body{background:#08090b!important}
+/* 31/12/2026: 50vw cuenta tambien la barra vertical; sin esto el menu y la portada se pasan unos pixeles */
+html,body{overflow-x:clip}body{color:var(--txt)}
 [hidden]{display:none!important}
 .page-container{max-width:1280px!important;padding-top:0!important}
 .pv-top,.mb28-pie,.page-container>.hero{display:none!important}
