@@ -583,4 +583,5 @@ img[src*="/verificado-"],img[src*="/perfil-"],img[src*="verificados-personalizad
 #panel-duelos>.pv-heading{background-image:url(arte/duelos-1v1-v1.webp)!important}
 @media(max-width:800px){.mb60-falta-lista{grid-template-columns:1fr}.mb60-cmp{padding:14px}.mb60-cmp-elige{gap:10px}.mb60-cmp-caras{gap:8px;margin:18px 0}.mb60-cmp-caras .mb60-nombre{font-size:14px}.mb60-cmp-tabla td{font-size:15.5px;overflow-wrap:anywhere}
 .mb60-meses{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.mb60-meses article{padding:12px 8px}.mb60-meses article.varios{grid-column:1/-1}.mb60-cmp-caras .mb52-mini{display:none!important}.panel .mb60-cmp-tabla th{font-size:12px!important;letter-spacing:0!important;padding:12px 2px;white-space:normal}.mb60-nombre{font-size:16px}.mb60-titulos li{gap:10px;padding:10px}.mb60-semana>img{width:min(100%,240px)}}
+.mb60-chapas-lista{margin:0;padding:0 0 0 1.6em;display:grid;gap:8px}.mb60-chapas-lista li{padding:4px 0}.mb60-chapas-lista b{float:right}
 

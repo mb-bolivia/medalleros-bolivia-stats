@@ -118,6 +118,14 @@ function semana(){
   el('p','mb60-nota','Más victorias del '+dia(D.mejoras.from)+' al '+dia(D.mejoras.to)+'.',s);
 }
 
+/* ---------- cazadores de chapas (31/12/2026): aparece cuando alguien ya junto alguna ---------- */
+function chapas(){
+  const t=[...J.values()].map(p=>({n:p.name,c:p.announcer?.chapa||0,v:p.announcer?.venganza||0})).filter(x=>x.c>0).sort((x,y)=>y.c-x.c||y.v-x.v).slice(0,5),col=$$('#mb60 .mb60-col')[1];if(!t.length||!col)return;
+  const s=el('section','mb60-caja mb60-chapas',undefined,col),h=el('header','mb60-hd',undefined,s);el('h2','','Cazadores de chapas',h);
+  const l=el('ol','mb60-chapas-lista',undefined,s);for(const x of t){const i=el('li','',undefined,l);perfil(x.n,i);el('b','',nf(x.c)+(x.c===1?' chapa':' chapas'),i);}
+  el('p','mb60-nota','Mata de un culatazo y recoge la chapa que se le cae al rival.',s);
+}
+
 /* ---------- salon de la fama ---------- */
 function salon(){
   const p=$('#panel-ganadores'),cab=$('#panel-ganadores>.pv-heading');if(!p||!cab||$('.mb60-salon'))return;$('h2',cab).textContent='Salón de la Fama';const t=$('p',cab);if(t)t.textContent='Los campeones de cada mes y de cada torneo.';
@@ -148,7 +156,7 @@ function anual(){
 async function init(){
   try{const r=await fetch('stats.json');if(!r.ok)throw Error('HTTP '+r.status);D=await r.json();}catch(e){console.warn('Jugadores V60: sin datos',e);return;}
   J=new Map(D.players.map(p=>[p.name,p]));V=new Map((D.competitiveRanking?.players||[]).map(p=>[p.name,p]));G=new Map((D.militaryRanks?.players||[]).map(p=>[p.player,p]));
-  for(const f of [semana,salon,anual,comparador])try{f();}catch(e){console.error('Jugadores V60:',f.name,e);}
+  for(const f of [semana,chapas,salon,anual,comparador])try{f();}catch(e){console.error('Jugadores V60:',f.name,e);}
   const m=$('#playerModal');if(m){let q=false;new MutationObserver(()=>{if(!q){q=true;requestAnimationFrame(()=>{q=false;enPerfil();});}}).observe(m,{childList:true,subtree:true,attributes:true,attributeFilter:['class','data-mb32-name']});enPerfil();}
 }
 /* espera a que el rediseño ponga los encabezados de cada pestaña */
