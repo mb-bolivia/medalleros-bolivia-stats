@@ -547,6 +547,9 @@ html body #panel-sabados>.toolbar{border:0!important;background:none!important;p
 /* carta */
 .mb60-dialogo{width:min(460px,94vw);max-height:94vh;border:1px solid #5b4b27;border-radius:2px;background:#111417;color:#efece4;padding:20px;text-align:center}.mb60-dialogo::backdrop{background:#000c}
 .mb60-dialogo h2{margin:0 0 14px;font-size:20px;overflow-wrap:anywhere}.mb60-carta{display:block;max-width:100%;max-height:62vh;margin:0 auto 16px}
+/* foto completa */
+.mb60-foto-grande{width:fit-content;max-width:96vw;padding:12px;overflow:hidden}.mb60-foto-grande>img{display:block;width:auto;height:auto;max-width:calc(96vw - 28px);max-height:calc(94vh - 100px);margin:0 auto 12px;cursor:zoom-out}
+img[src*="/verificado-"],img[src*="/perfil-"],img[src*="verificados-personalizados/"],.mb8-profile-portrait{cursor:zoom-in}
 /* perfil */
 .mb60-perfil{margin:16px 0 20px}.mb60-perfil .mb60-acciones{justify-content:flex-start}
 .mb60-falta{margin-top:18px}.mb60-falta h3{margin:0 0 10px;font-size:16px;font-weight:850;text-transform:uppercase;color:#f3f0e8}

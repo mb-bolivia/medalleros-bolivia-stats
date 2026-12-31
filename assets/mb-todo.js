@@ -982,6 +982,20 @@ async function carta(n){
   }catch(e){console.error(e);espera.textContent='No se pudo armar la carta. Cerrá y probá de nuevo.';boton('Cerrar',()=>d.close(),d);}
 }
 
+/* ---------- foto completa: tocar cualquier foto de jugador ---------- */
+const ES_FOTO=/\/(verificado-\d|perfil-\d|verificados-personalizados\/)/;
+function fotoGrande(e){
+  const t=e.target,im=t.matches?.('img')?t:t.closest?.('.mb8-profile-portrait,.mb8-face');if(!im||im.closest('.mb60-dialogo'))return;
+  const src=im.matches('img')?im.currentSrc||im.src:(getComputedStyle(im).backgroundImage.match(/url\("?(.*?)"?\)/)||[])[1]||'';if(!ES_FOTO.test(src))return;
+  e.preventDefault();e.stopPropagation();
+  const n=im.dataset.mbPortraitPlayer||im.closest('[data-player]')?.dataset.player||'',enPerfil=!!im.closest('.profile-header');
+  const d=dialogo('');d.classList.add('mb60-foto-grande');$('h2',d).remove();d.setAttribute('aria-label','Foto de '+(n||'jugador'));
+  const g=el('img','',undefined,d);g.alt='Foto de '+(n||'jugador');g.src=src;g.onclick=()=>d.close();const a=el('div','mb60-acciones',undefined,d);
+  if(n&&J?.has(n)&&!enPerfil)boton('Ver perfil',()=>{d.close();const l=el('span','player-link',undefined,document.body);l.dataset.player=n;l.click();l.remove();},a,'fuerte');
+  boton('Cerrar',()=>d.close(),a);d.showModal();
+}
+document.addEventListener('click',fotoGrande,true);
+
 /* ---------- comparar ---------- */
 let cmp;
 function comparador(){
