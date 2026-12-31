@@ -49,6 +49,7 @@ function tarjeta(p,k){
   const c=el('article','mb60-server',undefined,p),f=el('div','mb60-foto',undefined,c);el('h3','',k.nombre,f);
   const m=el('div','mb60-mapa',undefined,f);el('small','',k.rotulo,m);vivo[k.id+'Mapa']=el('b','',k.mapa,m);vivo[k.id+'Foto']=f;f.style.backgroundImage='url("'+k.foto+'")';
   const d=el('div','mb60-datos',undefined,c);for(const [i,r,v] of k.datos){const x=el('div','',undefined,d);el('small','',r,x);vivo[k.id+i]=el('b','',v,x);}
+  vivo[k.id+'Quien']=el('p','mb60-quien','',c);vivo[k.id+'Quien'].hidden=true;
   const q=el('div','mb60-ip',undefined,c);const dir=IP+':'+k.puerto;el('code','',dir,q);
   copiar(dir,q);
 }
@@ -58,16 +59,27 @@ function copiar(dir,q){
 function servidores(p){
   const s=bloque(p,'Servidores'),g=el('div','mb60-servers',undefined,s);
   tarjeta(g,{id:'ffa',nombre:'=MB= Todos contra Todos',rotulo:'Mapa actual',mapa:'Consultando…',foto:'assets/arte/mapa-ciudad-v1.webp',puerto:12203,datos:[['Jug','Jugadores','—'],['Modo','Modo','FFA'],['Est','Estado','…']]});
-  tarjeta(g,{id:'zom',nombre:'=MB= Zombis',rotulo:'Mapas',mapa:'Los 7 originales',foto:'assets/mapas/mohdm6.webp',puerto:12204,datos:[['Jug','Meta','Ronda 10'],['Modo','Modo','En equipo']]});
+  tarjeta(g,{id:'zom',nombre:'=MB= Zombis',rotulo:'Mapa actual',mapa:'Consultando…',foto:'assets/mapas/mohdm6.webp',puerto:12204,datos:[['Jug','Jugadores','—'],['Ron','Ronda','—'],['Est','Estado','…']]});
   const v=el('p','mb60-nota','Abrí la consola del juego y escribí: connect y la IP. Los sábados el primero pasa a Duelo por Equipos.',s);v.id='mb60-nota';
   return s;
 }
+function quienes(id,l){const p=vivo[id+'Quien'];p.hidden=!l.length;p.textContent=l.length?'Jugando: '+l.slice(0,6).join(', ')+(l.length>6?' y '+(l.length-6)+' más':''):'';}
+function zombisVivo(d){
+  const z=d.zombis,n=z?.jugadores||[],fresco=!!z&&((!n.length&&/^(sin_jugadores|apagado)$/.test(d.modo))||Date.now()-new Date(d.generatedAt).getTime()<10*60*1000),on=fresco&&z.encendido,e=vivo.zomEst;
+  e.textContent=!fresco?'Sin datos':on?'Encendido':'Apagado';e.className=!fresco?'':on?'bien':'mal';
+  vivo.zomJug.textContent=on?String(n.length):'—';vivo.zomRon.textContent=on&&n.length&&z.ronda?z.ronda+' de 10':'—';
+  vivo.zomMapa.textContent=on?(n.length?z.mapaNombre||'—':'Sin jugadores ahora'):'—';
+  if(on&&n.length&&/^dm\/mohdm[1-7]$/.test(z.mapa))vivo.zomFoto.style.backgroundImage='url("assets/mapas/'+z.mapa.slice(3)+'.webp")';
+  quienes('zom',on?n:[]);
+}
 function refrescar(){
   const d=window.liveUltimo;if(!d||!vivo.ffaMapa)return;
+  zombisVivo(d);
   /* sin jugadores o apagado el narrador avisa una sola vez: ese aviso vale aunque sea viejo */
   const quieto=d.modo==='sin_jugadores',apagado=d.modo==='apagado',fresco=quieto||apagado||Date.now()-new Date(d.generatedAt).getTime()<10*60*1000,juega=fresco&&!quieto&&!apagado;
   const est=vivo.ffaEst;est.textContent=!fresco?'Sin datos':apagado?'Apagado':'Encendido';est.className=!fresco?'':apagado?'mal':'bien';
   vivo.ffaJug.textContent=juega?String((d.onlineNow||[]).length):quieto?'0':'—';
+  quienes('ffa',juega?(d.onlineNow||[]).map(o=>o.name):[]);
   if(juega&&d.titulo)vivo.ffaModo.textContent=/TDM/i.test(d.titulo)?'TDM':/todos/i.test(d.titulo)?'FFA':d.titulo;
   const mapa=juega?(d[d.modo]?.mapa||d.currentMap):null;
   vivo.ffaMapa.textContent=mapa?mapa.replace(/^.*\//,'').replace(/_/g,' ').replace(/(^|\s)\S/g,c=>c.toUpperCase()):quieto?'Sin jugadores ahora':'—';
