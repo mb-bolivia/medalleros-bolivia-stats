@@ -1,0 +1,35 @@
+/* =MB= V60: carta, comparar, jugador de la semana, Salon de la Fama y "Te falta poco" */
+.mb60-oculta{position:absolute!important;width:1px;height:1px;opacity:0;pointer-events:none}
+.mb60-solo-lector{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.mb60-nombre{background:none!important;border:0!important;padding:0!important;color:#f3f0e8!important;font-family:inherit;font-weight:850;font-size:18px;line-height:1.3;cursor:pointer;text-align:center;overflow-wrap:anywhere}.mb60-nombre:hover{color:#e7bc64!important}
+.mb60-tit{margin:34px 0 14px;padding-bottom:10px;border-bottom:1px solid #5b4b27;font-size:19px;font-weight:850;text-transform:uppercase;color:#f3f0e8}.mb60-salon>.mb60-tit:first-child{margin-top:0}
+/* carta */
+.mb60-dialogo{width:min(460px,94vw);max-height:94vh;border:1px solid #5b4b27;border-radius:2px;background:#111417;color:#efece4;padding:20px;text-align:center}.mb60-dialogo::backdrop{background:#000c}
+.mb60-dialogo h2{margin:0 0 14px;font-size:20px;overflow-wrap:anywhere}.mb60-carta{display:block;max-width:100%;max-height:62vh;margin:0 auto 16px}
+/* perfil */
+.mb60-perfil{margin:16px 0 20px}.mb60-perfil .mb60-acciones{justify-content:flex-start}
+.mb60-falta{margin-top:18px}.mb60-falta h3{margin:0 0 10px;font-size:16px;font-weight:850;text-transform:uppercase;color:#f3f0e8}
+.mb60-falta-lista{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.mb60-falta-item{display:flex!important;flex-direction:column;align-items:stretch!important;gap:6px!important;padding:14px!important;margin:0!important;border:1px solid #262b30!important;border-radius:2px!important;background:#0c0e10!important;color:#efece4;font-family:inherit;text-align:left}
+.mb60-falta-item b{font-size:14.5px;line-height:1.3}.mb60-falta-item span{font-size:13px;line-height:1.45;color:#a3a9ae}button.mb60-falta-item{cursor:pointer}button.mb60-falta-item:hover{border-color:#8a7138!important}
+.mb60-barra{height:6px;background:#262b30;margin-top:auto}.mb60-barra i{display:block;height:100%;background:#e7bc64}
+#playerModal .mb52-next,#playerModal .mb52-progress,#playerModal .mb52-remaining{display:none!important}
+/* semana */
+.mb60-semana{text-align:center}.mb60-semana>img{display:block;width:min(100%,300px);aspect-ratio:3/4;object-fit:cover;margin:0 auto 14px}.mb60-semana .player-link{justify-content:center}
+.mb60-semana-dato{margin:6px 0 0;color:#e7bc64;font-weight:750;font-size:16px}.mb60-semana .mb60-nota{margin-top:6px}
+/* comparar */
+.mb60-cmp{border:1px solid var(--line);background:#111417;padding:22px;margin-bottom:20px}
+.mb60-cmp-elige{display:grid;grid-template-columns:1fr 1fr;gap:16px}.mb60-cmp-elige label{display:grid;gap:7px;font-size:13px;color:#b9bcbd;min-width:0}.mb60-cmp-elige select{width:100%;min-width:0;font-size:16px;padding:0 10px}
+.mb60-cmp-caras{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:20px;margin:24px 0}.mb60-cmp-caras>div{display:flex;flex-direction:column;align-items:center;gap:6px;min-width:0}.mb60-cmp-caras>div>img{width:min(100%,240px);aspect-ratio:3/4;object-fit:cover}.mb60-cmp-caras small{color:#a3a9ae;font-size:13px}
+.mb60-vs{font-size:clamp(24px,4vw,46px);font-weight:900;color:#e7bc64}
+.mb60-cmp-duelo{text-align:center;border-block:1px solid #5b4b27;padding:18px 0}.mb60-cmp-duelo h3{margin:0 0 12px;font-size:19px;overflow-wrap:anywhere}.mb60-cmp-duelo .mb60-nota{margin-top:10px}
+.mb60-cmp-cuenta{display:grid;grid-template-columns:minmax(56px,auto) 1fr minmax(56px,auto);align-items:center;gap:14px;font-size:24px;font-variant-numeric:tabular-nums}.mb60-cmp-barra{height:12px;background:#59656f}.mb60-cmp-barra i{display:block;height:100%;background:#e7bc64}
+.mb60-cmp-tabla{width:100%;border-collapse:collapse;table-layout:fixed;margin-top:12px}.panel .mb60-cmp-tabla :is(td,th){padding:12px 6px;border-bottom:1px solid #1c2125;text-align:center;background:none!important}.mb60-cmp-tabla td{font-size:18px;font-weight:700;color:#b9bcbd}.mb60-cmp-tabla th{font-size:13px;font-weight:500;color:#a3a9ae}.mb60-cmp-tabla td.gana{color:#e7bc64;font-weight:850}
+.mb60-plega-in{padding:0 18px 18px}
+/* salon */
+.mb60-meses{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:16px}.mb60-meses article{min-width:0;display:flex;flex-direction:column;align-items:center;gap:6px;padding:16px;border:1px solid #8a7138;background:#111417;text-align:center}.mb60-meses article.curso{border-color:var(--line)}
+.mb60-meses small{color:#e7bc64;font-weight:750;font-size:14px}.mb60-meses small:first-letter{text-transform:uppercase}.mb60-meses article>span{color:#b9bcbd;font-size:14px}.mb60-fotos{display:flex;gap:8px;width:100%;justify-content:center;margin:4px 0}.mb60-fotos img{flex:0 1 200px;min-width:0;width:0;aspect-ratio:3/4;object-fit:cover}
+.mb60-titulos{list-style:none;margin:0;padding:0;border:1px solid var(--line);background:#111417}.mb60-titulos li{display:grid;grid-template-columns:44px minmax(0,1.2fr) minmax(0,1fr) 32px;align-items:center;gap:14px;padding:10px 14px;border-top:1px solid var(--line)}.mb60-titulos li:first-child{border:0}.mb60-titulos li>img{width:44px;height:44px;object-fit:cover;object-position:center 20%}.mb60-titulos .player-link{justify-content:flex-start;text-align:left;font-size:16px}.mb60-titulos li>span:not(.player-link){color:#a3a9ae;font-size:14px}.mb60-titulos strong{font-size:22px;color:#e7bc64;text-align:right}
+#panel-duelos>.pv-heading{background-image:url(arte/duelos-1v1-v1.webp)!important}
+@media(max-width:800px){.mb60-falta-lista{grid-template-columns:1fr}.mb60-cmp{padding:14px}.mb60-cmp-elige{gap:10px}.mb60-cmp-caras{gap:8px;margin:18px 0}.mb60-cmp-caras .mb60-nombre{font-size:14px}.mb60-cmp-tabla td{font-size:15.5px;overflow-wrap:anywhere}
+.mb60-meses{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.mb60-meses article{padding:12px 8px}.mb60-meses article.varios{grid-column:1/-1}.mb60-cmp-caras .mb52-mini{display:none!important}.panel .mb60-cmp-tabla th{font-size:12px!important;letter-spacing:0!important;padding:12px 2px;white-space:normal}.mb60-nombre{font-size:16px}.mb60-titulos li{gap:10px;padding:10px}.mb60-semana>img{width:min(100%,240px)}}
