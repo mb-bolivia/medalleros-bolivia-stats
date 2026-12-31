@@ -117,10 +117,24 @@ function salon(){
   el('h3','mb60-tit','Campeones de torneo',s);
 }
 
+/* ---------- ranking por año (lo arma ranking-anual.js) ---------- */
+function anual(){
+  const p=$('#panel-anual'),A=(D.rankingAnual||[]).filter(a=>a.top.length||a.enCurso);if(!p||$('.mb60-anual'))return;const s=el('section','mb60-anual',undefined,p);
+  if(!A.length){el('p','mb60-nota','Todavía no hay datos.',s);return;}
+  const b=el('div','mb60-anios',undefined,s);b.setAttribute('role','group');b.setAttribute('aria-label','Año');const r=el('div','',undefined,s);
+  const dato=j=>nf(j.wins)+(j.wins===1?' victoria':' victorias')+' · '+nf(j.kills)+' kills',nombre=(j,c)=>J.has(j.name)?perfil(j.name,c):el('b','',j.name,c);
+  const ver=a=>{$$('button',b).forEach(x=>{const on=x.textContent===a.anio;x.classList.toggle('fuerte',on);x.setAttribute('aria-pressed',String(on));});r.replaceChildren();
+    el('h3','mb60-tit','Top 10 de '+a.anio+(a.enCurso?' · en curso':''),r);if(!a.top.length){el('p','mb60-nota','Todavía no hay victorias este año.',r);return;}
+    const g=el('div','mb60-meses mb60-podio',undefined,r);a.top.slice(0,3).forEach((j,i)=>{const c=el('article',i?'':'varios',undefined,g);el('small','',(i+1)+'.º puesto',c);retrato(j.name,el('div','mb60-fotos',undefined,c));nombre(j,c);el('span','',dato(j),c);});
+    if(a.top.length>3){const l=el('ol','mb60-titulos',undefined,r);l.start=4;a.top.slice(3).forEach((j,i)=>{const x=el('li','',undefined,l);el('strong','',String(i+4),x);retrato(j.name,x);nombre(j,x);el('span','',dato(j),x);});}
+    el('p','mb60-nota','Ordenado por victorias en partidas con rivales humanos; si hay empate, por kills a humanos.'+(a.desde.slice(5)!=='01-01'?' En '+a.anio+' las victorias se cuentan desde el '+dia(a.desde)+'.':''),r);};
+  A.forEach(a=>boton(a.anio,()=>ver(a),b));ver(A.find(a=>a.top.length)||A[0]);
+}
+
 async function init(){
   try{const r=await fetch('stats.json');if(!r.ok)throw Error('HTTP '+r.status);D=await r.json();}catch(e){console.warn('Jugadores V60: sin datos',e);return;}
   J=new Map(D.players.map(p=>[p.name,p]));V=new Map((D.competitiveRanking?.players||[]).map(p=>[p.name,p]));G=new Map((D.militaryRanks?.players||[]).map(p=>[p.player,p]));
-  for(const f of [semana,salon,comparador])try{f();}catch(e){console.error('Jugadores V60:',f.name,e);}
+  for(const f of [semana,salon,anual,comparador])try{f();}catch(e){console.error('Jugadores V60:',f.name,e);}
   const m=$('#playerModal');if(m){let q=false;new MutationObserver(()=>{if(!q){q=true;requestAnimationFrame(()=>{q=false;enPerfil();});}}).observe(m,{childList:true,subtree:true,attributes:true,attributeFilter:['class','data-mb32-name']});enPerfil();}
 }
 /* espera a que el rediseño ponga los encabezados de cada pestaña */

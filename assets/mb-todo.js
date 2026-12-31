@@ -797,12 +797,14 @@ const boton=(txt,fn,cls,p)=>{const b=el('button','mb60-btn '+(cls||''),txt,p);b.
 const bloque=(p,titulo,mas,tab)=>{const s=el('section','mb60-caja',undefined,p),h=el('header','mb60-hd',undefined,s);el('h2','',titulo,h);if(mas){const b=el('button','mb60-mas',mas,h);b.type='button';if(tab)b.onclick=()=>ir(tab);s.mas=b;}return s;};
 
 /* ---------- menu ---------- */
-const GRUPOS={ranking:[['ranking','Victorias'],['armas','Por arma'],['duelos','Comparar']],torneo:[['torneo','Torneo'],['agenda','Agenda']]};
-const PADRE={armas:'ranking',duelos:'ranking',agenda:'torneo'};
+const GRUPOS={ranking:[['ranking','Victorias'],['anual','Por año'],['armas','Por arma'],['duelos','Comparar']],torneo:[['torneo','Torneo'],['agenda','Agenda']]};
+const PADRE={anual:'ranking',armas:'ranking',duelos:'ranking',agenda:'torneo'};
 function menu(){
   const nav=$('nav.tabs'),mas=$('.pv-more'),lista=$('.pv-more-menu');if(!nav||!mas)return;
   nav.classList.add('mb60-nav');
   if($('#panel-duelos')&&!btn('duelos')){const b=el('button','tab-btn','Comparar',lista);b.type='button';b.dataset.tab='duelos';b.addEventListener('click',()=>activateTab('duelos'));} /* el cara a cara no tenia boton */
+  const pr=$('#panel-ranking');if(pr&&!$('#panel-anual')){const p=el('section','panel');p.id='panel-anual';const h=el('header','pv-heading',undefined,p);el('div','pv-eyebrow','MOHAA · Bolivia',h);el('h2','','Ranking por año',h);el('p','','Los 10 mejores de cada año. Cuando el año termina, su ranking queda guardado para siempre.',h);pr.after(p);
+    const b=el('button','tab-btn','Ranking por año',lista);b.type='button';b.dataset.tab='anual';b.addEventListener('click',()=>activateTab('anual'));}
   const marca=el('button','mb60-marca');marca.type='button';marca.setAttribute('aria-label','Ir al inicio');marca.innerHTML='<img src="assets/logo-mb-revival.webp?v=39" alt="Medalleros Bolivia Revival" width="1000" height="389">';marca.onclick=()=>ir('inicio');
   const abrir=el('button','mb60-abrir','☰ Menú');abrir.type='button';abrir.setAttribute('aria-expanded','false');
   const cerrar=()=>{nav.classList.remove('mb60-abierto');abrir.setAttribute('aria-expanded','false');};
@@ -810,7 +812,7 @@ function menu(){
   const nombres={inicio:'Inicio',guia:'Jugar',ranking:'Ranking',zombis:'Zombis',mapas:'Mapas','logros-premios':'Logros'};
   nav.prepend(marca,abrir);
   for(const t in nombres){const b=btn(t);if(b){b.textContent=nombres[t];mas.before(b);}}
-  const otros={duelospriv:'Duelos privados',sabados:'Sábados por equipos',ganadores:'Salón de la Fama',torneo:'Torneos',armas:'Armas',duelos:'Comparar',agenda:'Agenda',admin:'Administración'};
+  const otros={duelospriv:'Duelos privados',sabados:'Sábados por equipos',ganadores:'Salón de la Fama',torneo:'Torneos',anual:'Ranking por año',armas:'Armas',duelos:'Comparar',agenda:'Agenda',admin:'Administración'};
   for(const t in otros){const b=btn(t);if(b){b.textContent=otros[t];lista.append(b);if(PADRE[t])b.hidden=true;}}
   for(const g in GRUPOS)for(const [t] of GRUPOS[g]){const p=$('#panel-'+t);if(!p)continue;const s=el('div','mb60-sub');s.setAttribute('role','group');for(const [o,n] of GRUPOS[g]){const b=el('button',o===t?'activo':'',n,s);b.type='button';b.onclick=()=>ir(o);}p.prepend(s);}
   const marcar=()=>{const a=$('.tab-btn.active')?.dataset.tab,g=PADRE[a]||a;$$('.tab-btn').forEach(b=>b.classList.toggle('mb60-on',b.dataset.tab===g));mas.classList.toggle('mb60-on',lista.contains(btn(g)));document.body.dataset.mb60Tab=a||'';};
@@ -1050,10 +1052,24 @@ function salon(){
   el('h3','mb60-tit','Campeones de torneo',s);
 }
 
+/* ---------- ranking por año (lo arma ranking-anual.js) ---------- */
+function anual(){
+  const p=$('#panel-anual'),A=(D.rankingAnual||[]).filter(a=>a.top.length||a.enCurso);if(!p||$('.mb60-anual'))return;const s=el('section','mb60-anual',undefined,p);
+  if(!A.length){el('p','mb60-nota','Todavía no hay datos.',s);return;}
+  const b=el('div','mb60-anios',undefined,s);b.setAttribute('role','group');b.setAttribute('aria-label','Año');const r=el('div','',undefined,s);
+  const dato=j=>nf(j.wins)+(j.wins===1?' victoria':' victorias')+' · '+nf(j.kills)+' kills',nombre=(j,c)=>J.has(j.name)?perfil(j.name,c):el('b','',j.name,c);
+  const ver=a=>{$$('button',b).forEach(x=>{const on=x.textContent===a.anio;x.classList.toggle('fuerte',on);x.setAttribute('aria-pressed',String(on));});r.replaceChildren();
+    el('h3','mb60-tit','Top 10 de '+a.anio+(a.enCurso?' · en curso':''),r);if(!a.top.length){el('p','mb60-nota','Todavía no hay victorias este año.',r);return;}
+    const g=el('div','mb60-meses mb60-podio',undefined,r);a.top.slice(0,3).forEach((j,i)=>{const c=el('article',i?'':'varios',undefined,g);el('small','',(i+1)+'.º puesto',c);retrato(j.name,el('div','mb60-fotos',undefined,c));nombre(j,c);el('span','',dato(j),c);});
+    if(a.top.length>3){const l=el('ol','mb60-titulos',undefined,r);l.start=4;a.top.slice(3).forEach((j,i)=>{const x=el('li','',undefined,l);el('strong','',String(i+4),x);retrato(j.name,x);nombre(j,x);el('span','',dato(j),x);});}
+    el('p','mb60-nota','Ordenado por victorias en partidas con rivales humanos; si hay empate, por kills a humanos.'+(a.desde.slice(5)!=='01-01'?' En '+a.anio+' las victorias se cuentan desde el '+dia(a.desde)+'.':''),r);};
+  A.forEach(a=>boton(a.anio,()=>ver(a),b));ver(A.find(a=>a.top.length)||A[0]);
+}
+
 async function init(){
   try{const r=await fetch('stats.json');if(!r.ok)throw Error('HTTP '+r.status);D=await r.json();}catch(e){console.warn('Jugadores V60: sin datos',e);return;}
   J=new Map(D.players.map(p=>[p.name,p]));V=new Map((D.competitiveRanking?.players||[]).map(p=>[p.name,p]));G=new Map((D.militaryRanks?.players||[]).map(p=>[p.player,p]));
-  for(const f of [semana,salon,comparador])try{f();}catch(e){console.error('Jugadores V60:',f.name,e);}
+  for(const f of [semana,salon,anual,comparador])try{f();}catch(e){console.error('Jugadores V60:',f.name,e);}
   const m=$('#playerModal');if(m){let q=false;new MutationObserver(()=>{if(!q){q=true;requestAnimationFrame(()=>{q=false;enPerfil();});}}).observe(m,{childList:true,subtree:true,attributes:true,attributeFilter:['class','data-mb32-name']});enPerfil();}
 }
 /* espera a que el rediseño ponga los encabezados de cada pestaña */
