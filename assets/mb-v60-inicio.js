@@ -27,7 +27,7 @@ function menu(){
   const nombres={inicio:'Inicio',guia:'Jugar',ranking:'Ranking',zombis:'Zombis',mapas:'Mapas','logros-premios':'Logros'};
   nav.prepend(marca,abrir);
   for(const t in nombres){const b=btn(t);if(b){b.textContent=nombres[t];mas.before(b);}}
-  const otros={duelospriv:'Duelos privados',sabados:'Sábados por equipos',ganadores:'Salón de la Fama',torneo:'Torneos',anual:'Ranking por año',armas:'Armas',duelos:'Comparar',agenda:'Agenda',admin:'Administración'};
+  const otros={duelospriv:'Duelos privados',sabados:'Duelo por Equipos',ganadores:'Salón de la Fama',torneo:'Torneos',anual:'Ranking por año',armas:'Armas',duelos:'Comparar',agenda:'Agenda',admin:'Administración'};
   for(const t in otros){const b=btn(t);if(b){b.textContent=otros[t];lista.append(b);if(PADRE[t])b.hidden=true;}}
   for(const g in GRUPOS)for(const [t] of GRUPOS[g]){const p=$('#panel-'+t);if(!p)continue;const s=el('div','mb60-sub');s.setAttribute('role','group');for(const [o,n] of GRUPOS[g]){const b=el('button',o===t?'activo':'',n,s);b.type='button';b.onclick=()=>ir(o);}p.prepend(s);}
   const marcar=()=>{const a=$('.tab-btn.active')?.dataset.tab,g=PADRE[a]||a;$$('.tab-btn').forEach(b=>b.classList.toggle('mb60-on',b.dataset.tab===g));mas.classList.toggle('mb60-on',lista.contains(btn(g)));document.body.dataset.mb60Tab=a||'';};
@@ -40,7 +40,7 @@ let casa,vivo={},catalogo=null;
 function portada(){
   const s=el('section','mb60-portada',undefined,casa);
   el('p','mb60-ceja','Comunidad boliviana de MOHAA',s);const h=el('h1','',undefined,s);h.innerHTML='Medalleros <span>Bolivia</span>';
-  el('p','mb60-lema','Todos contra todos · Zombis · Sábados por equipos',s);
+  el('p','mb60-lema','Todos contra todos · Por equipos · Zombis · Battle Royale',s);
   const a=el('div','mb60-acciones',undefined,s);boton('Jugar ahora',()=>ir('guia'),'fuerte',a);enlace('Grupo de WhatsApp',WSP,'',a);
   const n=el('dl','mb60-cifras',undefined,s);
   for(const [clave,txt] of [['Jugadores registrados','jugadores'],['Jugadores verificados','verificados'],['Kills totales','bajas'],['Mapas registrados','mapas']]){const c=$$('.stat-box').find(b=>$('.lbl',b)?.textContent.trim()===clave),v=$('.count-up',c||document)?.dataset.target;if(c&&v){const d=el('div','',undefined,n);el('dt','',txt,d);el('dd','',nf(v),d);}}
@@ -56,21 +56,24 @@ function tarjeta(p,k){
 function copiar(dir,q){
   const b=boton('Copiar IP',async()=>{try{await navigator.clipboard.writeText(dir);b.textContent='¡Copiada!';}catch{const r=document.createRange();r.selectNodeContents($('code',q));getSelection().removeAllRanges();getSelection().addRange(r);b.textContent='Copiala a mano';}setTimeout(()=>b.textContent='Copiar IP',2000);},'',q);
 }
-function brVivo(d){
-  /* tarjeta oculta hasta que el narrador mande d.br */
-  const b=d.br;vivo.brCaja.hidden=!b;if(!b)return;const n=b.jugadores||[],fresco=(!n.length&&/^(sin_jugadores|apagado)$/.test(d.modo))||Date.now()-new Date(d.generatedAt).getTime()<10*60*1000,on=fresco&&b.encendido,e=vivo.brEst;
-  e.textContent=!fresco?'Sin datos':on?'Encendido':'Apagado';e.className=!fresco?'':on?'bien':'mal';vivo.brJug.textContent=on?String(n.length):'—';
-  vivo.brMapa.textContent=on?(n.length?b.mapaNombre||'—':'Sin jugadores ahora'):'—';quienes('br',on?n:[]);
+function aparteVivo(d,id){
+  /* Battle Royale y TDM: tarjeta oculta hasta que el narrador mande d.br o d.tdm */
+  const b=d[id];vivo[id+'Caja'].hidden=!b;if(!b)return;const n=b.jugadores||[],fresco=(!n.length&&/^(sin_jugadores|apagado)$/.test(d.modo))||Date.now()-new Date(d.generatedAt).getTime()<10*60*1000,on=fresco&&b.encendido,e=vivo[id+'Est'];
+  e.textContent=!fresco?'Sin datos':on?'Encendido':'Apagado';e.className=!fresco?'':on?'bien':'mal';vivo[id+'Jug'].textContent=on?String(n.length):'—';
+  vivo[id+'Mapa'].textContent=on?(n.length?b.mapaNombre||'—':'Sin jugadores ahora'):'—';quienes(id,on?n:[]);
 }
 function servidores(p){
   const s=bloque(p,'Servidores'),g=el('div','mb60-servers',undefined,s);
   tarjeta(g,{id:'ffa',nombre:'=MB= Todos contra Todos',rotulo:'Mapa actual',mapa:'Consultando…',foto:'assets/arte/mapa-ciudad-v1.webp',puerto:12203,datos:[['Jug','Jugadores','—'],['Modo','Modo','FFA'],['Est','Estado','…']]});
+  tarjeta(g,{id:'tdm',nombre:'=MB= Duelo por Equipos',rotulo:'Mapa actual',mapa:'Consultando…',foto:'assets/arte/tdm-sabados-v2.webp',puerto:12208,datos:[['Jug','Jugadores','—'],['Modo','Modo','TDM'],['Est','Estado','…']]});vivo.tdmCaja=g.lastElementChild;vivo.tdmCaja.hidden=true;
   tarjeta(g,{id:'zom',nombre:'=MB= Zombis',rotulo:'Mapa actual',mapa:'Consultando…',foto:'assets/mapas/mohdm6.webp',puerto:12204,datos:[['Jug','Jugadores','—'],['Ron','Ronda','—'],['Est','Estado','…']]});
   tarjeta(g,{id:'br',nombre:'=MB= Battle Royale',rotulo:'Mapa actual',mapa:'Consultando…',foto:'assets/mapas/mohdm3.webp',puerto:12206,datos:[['Jug','Jugadores','—'],['Modo','Modo','1 vida'],['Est','Estado','…']]});vivo.brCaja=g.lastElementChild;vivo.brCaja.hidden=true;
-  const v=el('p','mb60-nota','Abrí la consola del juego y escribí: connect y la IP. Los sábados el primero pasa a Duelo por Equipos.',s);v.id='mb60-nota';
+  const v=el('p','mb60-nota','Abrí la consola del juego y escribí: connect y la IP.',s);v.id='mb60-nota';
   return s;
 }
-function quienes(id,l){const p=vivo[id+'Quien'];p.hidden=!l.length;p.textContent=l.length?'Jugando: '+l.slice(0,6).join(', ')+(l.length>6?' y '+(l.length-6)+' más':''):'';}
+/* mb60Jugando: lo lee la ficha de cada servidor (mb-v60-servidores.js) */
+window.mb60Jugando={};
+function quienes(id,l){window.mb60Jugando[id]={est:vivo[id+'Est'].textContent,l};const p=vivo[id+'Quien'];p.hidden=!l.length;p.textContent=l.length?'Jugando: '+l.slice(0,6).join(', ')+(l.length>6?' y '+(l.length-6)+' más':''):'';}
 function zombisVivo(d){
   const z=d.zombis,n=z?.jugadores||[],fresco=!!z&&((!n.length&&/^(sin_jugadores|apagado)$/.test(d.modo))||Date.now()-new Date(d.generatedAt).getTime()<10*60*1000),on=fresco&&z.encendido,e=vivo.zomEst;
   e.textContent=!fresco?'Sin datos':on?'Encendido':'Apagado';e.className=!fresco?'':on?'bien':'mal';
@@ -81,7 +84,7 @@ function zombisVivo(d){
 }
 function refrescar(){
   const d=window.liveUltimo;if(!d||!vivo.ffaMapa)return;
-  zombisVivo(d);brVivo(d);
+  zombisVivo(d);aparteVivo(d,'br');aparteVivo(d,'tdm');
   /* sin jugadores o apagado el narrador avisa una sola vez: ese aviso vale aunque sea viejo */
   const quieto=d.modo==='sin_jugadores',apagado=d.modo==='apagado',fresco=quieto||apagado||Date.now()-new Date(d.generatedAt).getTime()<10*60*1000,juega=fresco&&!quieto&&!apagado;
   const est=vivo.ffaEst;est.textContent=!fresco?'Sin datos':apagado?'Apagado':'Encendido';est.className=!fresco?'':apagado?'mal':'bien';
@@ -91,7 +94,7 @@ function refrescar(){
   const mapa=juega?(d[d.modo]?.mapa||d.currentMap):null;
   vivo.ffaMapa.textContent=mapa?mapa.replace(/^.*\//,'').replace(/_/g,' ').replace(/(^|\s)\S/g,c=>c.toUpperCase()):quieto?'Sin jugadores ahora':'—';
   if(mapa&&vivo.visto!==mapa){vivo.visto=mapa;const limpio=mapa.toLowerCase(),corto=limpio.replace(/^dm\//,'');const prueba=[corto.replace(/\//g,'-'),limpio.replace(/\//g,'-')];(function sig(){const n=prueba.shift();if(!n)return;const i=new Image();i.onload=()=>vivo.ffaFoto.style.backgroundImage='url("'+i.src+'")';i.onerror=sig;i.src='assets/mapas/'+n+'.webp';})();}
-  const caja=$('#mb60-vivo'),w=$('#liveWrap');if(caja&&w)caja.hidden=!(w.style.display!=='none'&&w.innerHTML.trim());
+  const du=d.duelos&&Date.now()-new Date(d.generatedAt).getTime()<10*60*1000?d.duelos:null;window.mb60Jugando.due={est:du?'Encendido':'Apagado',l:(du?.conectados||[]).filter(o=>!o.esp).map(o=>o.name)};
 }
 function novedades(p){
   const s=bloque(p,'Novedades','Ver todas'),g=el('div','mb60-news',undefined,s),notas=$$('#mbNovedades .mb56-news-card');
@@ -122,7 +125,7 @@ function inicio(){
 function mudar(){
   const re=$('#mb40-records'),ra=$('#panel-ranking');if(re&&ra&&re.parentElement!==ra)ra.append(re);
   const vi=$('#panel-inicio .mb8-log')?.closest('.mb8-card'),hv=$('#mb60-vivo');if(vi&&hv&&vi.parentElement!==hv)hv.append(vi);
-  const du=$('#duelWrap');if(du&&hv&&du.parentElement!==hv.parentElement)hv.after(du);
+  const du=$('#duelWrap');if(du&&hv&&du.parentElement!==hv)hv.append(du); /* 01/01/2027: el bloque En vivo queda guardado y oculto; los jugadores salen en cada servidor */
 }
 /* ---------- las demas pestañas ---------- */
 const PEST={cortas:[]};
@@ -135,7 +138,7 @@ function cortar(caja,n,nombre){
   const poner=v=>{caja.classList.toggle('mb60-corta',v);b.textContent=v?'Ver '+nombre+' ('+filas()+')':'Ver menos';b.setAttribute('aria-expanded',String(!v));};poner(true);PEST.cortas.push({poner,panel:caja.closest('.panel')});
 }
 function pestanas(){
-  ipSuelta('guia','Servidor principal',12203);ipSuelta('zombis','Servidor de Zombis',12204);ipSuelta('duelospriv','Servidor de Duelos',12205);ipSuelta('sabados','Se juega los sábados en',12203);
+  ipSuelta('guia','Servidor principal',12203);ipSuelta('zombis','Servidor de Zombis',12204);ipSuelta('duelospriv','Servidor de Duelos',12205);ipSuelta('sabados','Servidor por equipos',12208);
   maestros();const z=$('#panel-zombis'),d=$('#panel-duelospriv');
   if(z)plegar('Cómo se juega y cómo se cuenta',$('.torneo-intro',z));
   if(d){plegar('Cómo es un duelo y qué se cuenta',$('.torneo-intro',d),$$(':scope>.torneo-day-card',d).find(x=>/Cómo es un duelo/.test(x.textContent.slice(0,40))));plegar('Mapa por mapa',$$(':scope>div',d).find(x=>/Mapa por mapa/.test(x.textContent.slice(0,40))));}
