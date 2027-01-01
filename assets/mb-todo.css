@@ -586,3 +586,17 @@ img[src*="/verificado-"],img[src*="/perfil-"],img[src*="verificados-personalizad
 .mb60-meses{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.mb60-meses article{padding:12px 8px}.mb60-meses article.varios{grid-column:1/-1}.mb60-cmp-caras .mb52-mini{display:none!important}.panel .mb60-cmp-tabla th{font-size:12px!important;letter-spacing:0!important;padding:12px 2px;white-space:normal}.mb60-nombre{font-size:16px}.mb60-titulos li{gap:10px;padding:10px}.mb60-semana>img{width:min(100%,240px)}}
 .mb60-chapas-lista{margin:0;padding:0 0 0 1.6em;display:grid;gap:8px}.mb60-chapas-lista li{padding:4px 0}.mb60-chapas-lista b{float:right}
 
+/* mb-v60-servidores.css */
+/* =MB= V60 (01/01/2027): ficha de cada servidor */
+.mb60-tocable{cursor:pointer;transition:border-color .15s}.mb60-tocable:hover{border-color:#a5843f}.mb60-nota.mb60-guia{margin:0 0 14px}
+.mb60-info{display:block;width:calc(100% - 26px);margin:0 13px 13px;color:#f0d9a3!important;border-color:#8a7138!important}
+.mb60-otros{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:14px;font-size:14px;color:#b9bcbd}
+html.mb60-quieto{overflow:hidden}
+.mb60-ficha{width:min(720px,94vw);padding:0;text-align:left;overflow-y:auto;overscroll-behavior:contain}
+.mb60-ficha>header{position:relative;padding:64px 22px 18px;background:#1a1d20 center/cover}.mb60-ficha>header h2{margin:0;font-size:26px;font-weight:850;text-shadow:0 2px 8px #NaNNaNNaN;outline:0}.mb60-ficha>header p{margin:6px 0 0;font-size:16px;color:#efe9db;text-shadow:0 1px 5px #NaNNaNNaN}
+.mb60-ficha .mb60-x{position:absolute;top:12px;right:12px;width:44px;min-height:44px;padding:0;font-size:24px;line-height:1;background:#08090bcc}
+.mb60-ficha-cuerpo{padding:4px 22px 22px}.mb60-ficha-datos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:0 0 6px;padding:14px 0;border-bottom:1px solid var(--line)}.mb60-ficha-datos dt{font-size:12.5px;color:#b1b4b5}.mb60-ficha-datos dd{margin:3px 0 0;font-size:16px;font-weight:800;overflow-wrap:anywhere}
+.mb60-ficha section{margin-top:18px}.mb60-ficha h3{margin:0 0 7px;font-size:17px;font-weight:800;color:#e7bc64}.mb60-ficha section p,.mb60-ficha li{margin:0;font-size:15.5px;line-height:1.55;color:#d9d5c9}.mb60-ficha ul{margin:0;padding-left:20px}.mb60-ficha li+li{margin-top:7px}.mb60-ficha li::marker{color:#a5843f}.mb60-ficha b{color:#NaNNaNNaN}
+.mb60-entrar .mb60-ip{margin-top:10px;border:1px solid var(--line);background:#0c0e10}.mb60-entrar code{overflow-wrap:anywhere}.mb60-ficha .mb60-acciones{margin-top:20px}
+@media(max-width:800px){.mb60-ficha>header{padding:56px 16px 16px}.mb60-ficha>header h2{font-size:22px;padding-right:0}.mb60-ficha-cuerpo{padding:2px 16px 18px}.mb60-ficha-datos dd{font-size:14.5px}}
+
