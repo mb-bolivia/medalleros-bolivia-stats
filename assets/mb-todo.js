@@ -1163,7 +1163,7 @@ const F={
   partes:[
    ['Qué es',['Acá los jugadores son un solo equipo. Cada ronda vienen más zombis y más fuertes.']],
    ['Tu meta',['Aguantar las 10 rondas. Solo se puede, pero en grupo cada baja da más puntos.']],
-   ['Cómo se juega',['Matás zombis, juntás puntos y comprás con la tecla **USAR** (normalmente la E). Las armas del menú no valen: se compran ahí.','**Puntos:** 100 por baja, 150 si es a la cabeza, 300 de un culatazo con la Colt y 500 para todos al superar la ronda.','**Armas:** Escopeta 375, Garand 450, Thompson 750, MP44 1000 y BAR 1250. Llevás hasta 3, además de la Colt.','**Caja misteriosa (baúl rojo), 475:** da un arma al azar o 3 granadas imán, que atraen a los zombis y explotan.','**Barricadas, de 375 a 750:** abren otra parte del mapa para todos.','**Bebidas:** Segunda vida 750, Cura rápida 750, Veloz 1000, Recarga rápida 1000 y Titán 1250 (200 de vida). Se pierden al caer.','**Mejorar el arma, 2500:** hasta 5 veces cada una. Tenela en la mano.','**Regalos:** algunos zombis sueltan munición completa, puntos dobles, muerte instantánea o una bomba.','Cada golpe saca 20 de vida. Si pasás 7 segundos sin golpes, la vida vuelve sola.']],
+   ['Cómo se juega',['Matás zombis, juntás puntos y comprás con la tecla **USAR** (normalmente la E). Las armas del menú no valen: se compran ahí.','**Puntos:** 100 por baja, 150 si es a la cabeza, 300 de un culatazo con la Colt y 500 para todos al superar la ronda.','**Culatazo:** clic derecho de cerca, con la Colt y con las armas que compres; no con francotirador ni bazooka.','**Armas:** Escopeta 375, Garand 450, Thompson 750, MP44 1000 y BAR 1250. Llevás hasta 3, además de la Colt.','**Caja misteriosa (baúl rojo), 475:** da un arma al azar o 3 granadas imán, que atraen a los zombis y explotan.','**Barricadas, de 375 a 750:** abren otra parte del mapa para todos.','**Bebidas:** Segunda vida 750, Cura rápida 750, Veloz 1000, Recarga rápida 1000 y Titán 1250 (200 de vida). Se pierden al caer.','**Mejorar el arma, 2500:** hasta 5 veces cada una. Tenela en la mano.','**Regalos:** algunos zombis sueltan munición completa, puntos dobles, muerte instantánea o una bomba.','Cada golpe saca 20 de vida. Si pasás 7 segundos sin golpes, la vida vuelve sola.']],
    ['Qué viene en cada ronda',['**1 a 3:** los zombis caminan.','**4:** empiezan a correr.','**5:** solo perros, con un perro jefe.','**6 y 7:** un jefe por ronda.','**8, 9 y 10:** dos, tres y cuatro jefes. Cada jefe da 500 puntos a todos.']],
    ['Cómo se gana',['**Si superan la ronda 10, ganan el mapa** y pasan al siguiente.','Si caés, mirás a tus compañeros y volvés en la ronda siguiente.','Si caen todos, se empieza de nuevo desde la ronda 1.','Si no lo superan, al otro día toca otro mapa.']],
    ['Qué suma en la página',['Queda la ronda más alta a la que llegaste en cada mapa, si jugaste al menos la mitad de las rondas. No suma al ranking general.']],
@@ -1174,16 +1174,16 @@ const F={
   partes:[
    ['Qué es',['Todos saltan de un avión y pelean hasta que queda uno solo. Hay 10 bots, así que podés jugar a cualquier hora.']],
    ['Tu meta',['Ser el último con vida.']],
-   ['Cómo se juega',['Un avión cruza el mapa y caés en paracaídas. Nadie te puede lastimar hasta 2 segundos después de tocar el piso.','Empezás solo con la **pistola**. Hay 14 armas repartidas por el piso y podés llevar hasta 2 armas largas.','**Chaleco:** cada uno suma 150 de protección, hasta 300.','También hay cajas de munición, y los que mueren dejan su botín.','**La zona segura se achica** durante 8 minutos. Afuera perdés vida: mirá el mapa y movete a tiempo.','**Vendarse:** agachado, quieto y sin disparar 4 segundos. Te cura hasta 250.','**Culatazo:** clic derecho de cerca.']],
+   ['Cómo se juega',['Un avión cruza el mapa y caés en paracaídas. Nadie te puede lastimar hasta 2 segundos después de tocar el piso.','Empezás solo con la **pistola**. Hay 14 armas repartidas por el piso y podés llevar hasta 2 armas largas.','**Chaleco:** cada uno suma 150 de protección, hasta 300.','También hay cajas de munición, y los que mueren dejan su botín.','**La zona segura se achica** durante 8 minutos. Afuera perdés vida: mirá el mapa y movete a tiempo.','**Vendarse:** agachado, quieto y sin disparar 4 segundos. Te cura hasta 250.','**Culatazo:** clic derecho de cerca. Funciona con pistola, rifles, metralletas y escopeta; no con francotirador ni bazooka.']],
    ['Cómo se gana',['Gana **el último que queda con vida**. Después empieza otra partida en el mapa siguiente.']],
    ['Reglas',['Si te matan, mirás hasta que termine la partida y entrás solo en la siguiente.','Podés entrar a una partida empezada durante el primer minuto. Después, esperás la próxima.','Cada uno juega solo: no hay equipos.',CONDUCTA]],
    ['Qué suma en la página',['Por ahora nada: no cambia tu ranking ni tu grado.']]]},
- due:{nombre:'Duelos 1 vs 1',puerto:12205,foto:'assets/arte/duelos-1v1-v1.webp',lema:'Dos jugadores, mano a mano. Se abre a pedido.',
+ due:{nombre:'Duelos 1 vs 1',puerto:12205,foto:'assets/arte/duelos-1v1-v1.webp',lema:'Dos jugadores, mano a mano. Se prende a pedido.',
   datos:[['Meta','15 bajas'],['Tiempo','10 min por mapa'],['Mapas','11 chicos']],
   partes:[
    ['Qué es',['Un servidor aparte para resolverlo entre dos. Juegan solo los habilitados; los demás pueden entrar a mirar.']],
    ['Tu meta',['Ganar más mapas que tu rival.']],
-   ['Cómo se juega',['Pedí el duelo desde la pestaña **Duelos privados**: elegís rival, día y hora, y se abre WhatsApp con el mensaje listo.','Mr.Sipi habilita a los dos y abre el servidor.','Si tu rival no llegó, esperalo: el mapa no se reinicia y el contador sigue.']],
+   ['Cómo se juega',['Pedí el duelo desde la pestaña **Duelos privados**: elegís rival, día y hora, y se abre WhatsApp con el mensaje listo.','Mr.Sipi prende el servidor y los habilita a los dos.','**Culatazo:** clic derecho de cerca. Funciona con pistola, rifles, metralletas y escopeta; no con francotirador ni bazooka.','Si tu rival no llegó, esperalo: el mapa no se reinicia y el contador sigue.']],
    ['Cómo se gana',['Gana el mapa el primero en llegar a **15 bajas**, o el que tiene más a los **10 minutos**.','Gana el duelo el que ganó más mapas al completar los 11.']],
    ['Qué suma en la página',['Ganar el duelo completo da **200 puntos** de grado y perderlo resta **100**. Cada baja vale 1 punto.']],
    ['Reglas',['Los 11 mapas van seguidos y contra el mismo rival, sin pausas de más de 30 minutos.',CONDUCTA]]],
@@ -1211,8 +1211,8 @@ function init(){
   for(const c of $$('.mb60-server',g)){const k=por[($('.mb60-ip code',c)?.textContent||'').split(':')[1]];if(!k)continue;
     const b=boton('Cómo se juega y cómo se gana',()=>ficha(k),undefined,'mb60-info');b.setAttribute('aria-label','Cómo se juega y cómo se gana: '+F[k].nombre);$('.mb60-ip',c).before(b);
     c.classList.add('mb60-tocable');c.addEventListener('click',e=>{if(!e.target.closest('.mb60-ip,button,a,.player-link')&&!String(getSelection()))ficha(k);});}
-  const nota=$('#mb60-nota'),o=el('div','mb60-otros');el('span','','También se juega:',o);boton('Duelos 1 vs 1',()=>ficha('due'),o);(nota||g).after(o);
-  const h=el('p','mb60-nota mb60-guia','Tocá un servidor para ver qué es, cómo se juega y cómo se gana.');g.before(h);
+  const nota=$('#mb60-nota'),o=el('div','mb60-otros');el('span','','A pedido:',o);boton('Duelos 1 vs 1',()=>ficha('due'),o);(nota||g).after(o);
+  const h=el('p','mb60-nota mb60-guia','Estos cuatro servidores están prendidos todos los días. Tocá uno para ver qué es, cómo se juega y cómo se gana.');g.before(h);
 }
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
 })();
