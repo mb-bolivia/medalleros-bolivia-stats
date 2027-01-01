@@ -579,6 +579,7 @@ img[src*="/verificado-"],img[src*="/perfil-"],img[src*="verificados-personalizad
 /* ranking por año */
 .mb60-anios{display:flex;flex-wrap:wrap;gap:10px;margin:4px 0 0}.mb60-meses.mb60-podio{grid-template-columns:repeat(3,minmax(0,1fr));margin-bottom:16px}.mb60-anual .mb60-titulos li{grid-template-columns:32px 44px minmax(0,1.2fr) minmax(0,1fr)}.mb60-anual .mb60-titulos strong{text-align:center}
 @media(max-width:800px){.mb60-meses.mb60-podio{grid-template-columns:repeat(2,minmax(0,1fr))}.mb60-anual .mb60-titulos .player-link{font-size:14px}.mb60-anual .mb60-titulos li{grid-template-columns:26px 40px minmax(0,1.5fr) minmax(0,1fr);gap:8px}.mb60-anual .mb60-titulos li>img{width:40px}}
+.mb60-copia{margin:0 0 16px;padding:12px 14px;border-left:3px solid #e7bc64;background:#16181a;color:#d9d5c9;font-size:15px;line-height:1.5}.mb60-copia b{color:#e7bc64}
 #panel-anual>.pv-heading{background-image:url(arte/ranking-v1.webp)!important}
 #panel-duelos>.pv-heading{background-image:url(arte/duelos-1v1-v1.webp)!important}
 @media(max-width:800px){.mb60-falta-lista{grid-template-columns:1fr}.mb60-cmp{padding:14px}.mb60-cmp-elige{gap:10px}.mb60-cmp-caras{gap:8px;margin:18px 0}.mb60-cmp-caras .mb60-nombre{font-size:14px}.mb60-cmp-tabla td{font-size:15.5px;overflow-wrap:anywhere}
