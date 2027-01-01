@@ -1,4 +1,4 @@
-/* =MB= V60 (31/12/2026): Inicio corto (portada, servidores, novedades, top 5, sorteo), menu de 7
+/* =MB= V60 (31/12/2026): Inicio corto (portada, servidores, novedades, top 5), menu de 7
    y pestañas emparentadas juntas (Ranking+Armas, Torneos+Agenda+Ganadores). No toca los datos. */
 (()=>{'use strict';
 const IP='190.181.28.38',WSP='https://chat.whatsapp.com/EYW1Cj6iRb96XnUoNfjTMj',FB='https://www.facebook.com/share/183GuXhr2H/?mibextid=wwXIfr';
