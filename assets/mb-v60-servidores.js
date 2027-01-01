@@ -9,7 +9,7 @@ const IP='190.181.28.38';
 const mapas=()=>/11 mapas originales/i.test($('#mbNovedades')?.textContent||'')?'Giran los 11 mapas originales del juego.':'Los mapas cambian cada día y están en la pestaña Mapas.';
 const COMBATE=[
   '**Culatazo:** clic derecho de cerca. Funciona con pistola, rifles, metralletas y escopeta; no con francotirador ni bazooka.',
-  '**Vendarse:** con menos de 50 de vida, quedate agachado, quieto y sin disparar 4 segundos. Subís a 50. Si te pegan o te movés, se corta.',
+  '**Vendarse:** con 50 de vida o menos, quedate agachado, quieto y sin disparar 4 segundos. Subís a 51 y se va la sangre de la pantalla. Si te pegan o te movés, se corta.',
   '**Chapas:** si matás a otro jugador de un culatazo se le cae la chapa. Pasá por encima antes de 30 segundos para juntarla. Los bots no tienen chapas.',
   '**Venganza:** es matar al último que te mató. Sale tu nombre en pantalla y queda en tu perfil.'];
 const CONDUCTA='Sin trampas, insultos graves ni nicks ajenos: se castiga con expulsión o baneo.';
@@ -50,7 +50,7 @@ const F={
   partes:[
    ['Qué es',['Todos saltan de un avión y pelean hasta que queda uno solo. Hay 10 bots, así que podés jugar a cualquier hora.']],
    ['Tu meta',['Ser el último con vida.']],
-   ['Cómo se juega',['Un avión cruza el mapa y caés en paracaídas. Nadie te puede lastimar hasta 2 segundos después de tocar el piso.','Empezás solo con la **pistola**. Hay 14 armas repartidas por el piso y podés llevar hasta 2 armas largas.','**Chaleco:** cada uno suma 150 de protección, hasta 300.','También hay cajas de munición, y los que mueren dejan su botín.','**La zona segura se achica** durante 8 minutos. Afuera perdés vida: mirá el mapa y movete a tiempo.','**Vendarse:** agachado, quieto y sin disparar 4 segundos. Te cura hasta 250.','**Culatazo:** clic derecho de cerca. Funciona con pistola, rifles, metralletas y escopeta; no con francotirador ni bazooka.']],
+   ['Cómo se juega',['Un avión cruza el mapa y caés en paracaídas. Nadie te puede lastimar hasta 2 segundos después de tocar el piso.','Empezás solo con la **pistola**. Hay 14 armas repartidas por el piso y podés llevar hasta 2 armas largas.','**Chaleco:** cada uno suma 150 de protección, hasta 300.','También hay cajas de munición, y los que mueren dejan su botín.','**La zona segura se achica** durante 8 minutos. Afuera perdés vida: mirá el mapa y movete a tiempo.','**Sin vendaje:** acá no te podés curar. Con 250 de vida o menos la pantalla se mancha de sangre.','**Culatazo:** clic derecho de cerca. Funciona con pistola, rifles, metralletas y escopeta; no con francotirador ni bazooka.']],
    ['Cómo se gana',['Gana **el último que queda con vida**. Después empieza otra partida en el mapa siguiente.']],
    ['Reglas',['Si te matan, mirás hasta que termine la partida y entrás solo en la siguiente.','Podés entrar a una partida empezada durante el primer minuto. Después, esperás la próxima.','Cada uno juega solo: no hay equipos.',CONDUCTA]],
    ['Qué suma en la página',['Por ahora nada: no cambia tu ranking ni tu grado.']]]},
