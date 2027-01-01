@@ -841,10 +841,17 @@ function tarjeta(p,k){
 function copiar(dir,q){
   const b=boton('Copiar IP',async()=>{try{await navigator.clipboard.writeText(dir);b.textContent='¡Copiada!';}catch{const r=document.createRange();r.selectNodeContents($('code',q));getSelection().removeAllRanges();getSelection().addRange(r);b.textContent='Copiala a mano';}setTimeout(()=>b.textContent='Copiar IP',2000);},'',q);
 }
+function brVivo(d){
+  /* tarjeta oculta hasta que el narrador mande d.br */
+  const b=d.br;vivo.brCaja.hidden=!b;if(!b)return;const n=b.jugadores||[],fresco=(!n.length&&/^(sin_jugadores|apagado)$/.test(d.modo))||Date.now()-new Date(d.generatedAt).getTime()<10*60*1000,on=fresco&&b.encendido,e=vivo.brEst;
+  e.textContent=!fresco?'Sin datos':on?'Encendido':'Apagado';e.className=!fresco?'':on?'bien':'mal';vivo.brJug.textContent=on?String(n.length):'—';
+  vivo.brMapa.textContent=on?(n.length?b.mapaNombre||'—':'Sin jugadores ahora'):'—';quienes('br',on?n:[]);
+}
 function servidores(p){
   const s=bloque(p,'Servidores'),g=el('div','mb60-servers',undefined,s);
   tarjeta(g,{id:'ffa',nombre:'=MB= Todos contra Todos',rotulo:'Mapa actual',mapa:'Consultando…',foto:'assets/arte/mapa-ciudad-v1.webp',puerto:12203,datos:[['Jug','Jugadores','—'],['Modo','Modo','FFA'],['Est','Estado','…']]});
   tarjeta(g,{id:'zom',nombre:'=MB= Zombis',rotulo:'Mapa actual',mapa:'Consultando…',foto:'assets/mapas/mohdm6.webp',puerto:12204,datos:[['Jug','Jugadores','—'],['Ron','Ronda','—'],['Est','Estado','…']]});
+  tarjeta(g,{id:'br',nombre:'=MB= Battle Royale',rotulo:'Mapa actual',mapa:'Consultando…',foto:'assets/mapas/mohdm3.webp',puerto:12206,datos:[['Jug','Jugadores','—'],['Modo','Modo','1 vida'],['Est','Estado','…']]});vivo.brCaja=g.lastElementChild;vivo.brCaja.hidden=true;
   const v=el('p','mb60-nota','Abrí la consola del juego y escribí: connect y la IP. Los sábados el primero pasa a Duelo por Equipos.',s);v.id='mb60-nota';
   return s;
 }
@@ -859,7 +866,7 @@ function zombisVivo(d){
 }
 function refrescar(){
   const d=window.liveUltimo;if(!d||!vivo.ffaMapa)return;
-  zombisVivo(d);
+  zombisVivo(d);brVivo(d);
   /* sin jugadores o apagado el narrador avisa una sola vez: ese aviso vale aunque sea viejo */
   const quieto=d.modo==='sin_jugadores',apagado=d.modo==='apagado',fresco=quieto||apagado||Date.now()-new Date(d.generatedAt).getTime()<10*60*1000,juega=fresco&&!quieto&&!apagado;
   const est=vivo.ffaEst;est.textContent=!fresco?'Sin datos':apagado?'Apagado':'Encendido';est.className=!fresco?'':apagado?'mal':'bien';
