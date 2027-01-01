@@ -24,7 +24,7 @@ const F={
    ['Qué suma en la página',['Cada victoria sube tu puesto en el **Ranking**.','Para tu grado: 1 punto por baja a un jugador real, 20 por mapa ganado, 10 por hacer explotar una bomba y 15 por desactivarla.']],
    ['Reglas',[CONDUCTA,'Verificá tu nick: sin verificar, tu perfil deja de mostrarse cuando vence el plazo.']]],
   ver:['ranking','Ver el ranking'],otra:['tdm','¿Y por equipos?']},
- tdm:{nombre:'Duelo por Equipos',puerto:12208,foto:'assets/arte/tdm-sabados-v2.webp',lema:'Aliados contra Eje. Todos los días.',
+ tdm:{nombre:'Duelo por Equipos',puerto:12202,foto:'assets/arte/tdm-sabados-v2.webp',lema:'Aliados contra Eje. Todos los días.',
   datos:[['Meta','100 bajas'],['Tiempo','10 min por mapa'],['Equipos','Aliados y Eje']],
   partes:[
    ['Qué es',['Dos equipos enfrentados, en su propio servidor. Los bots completan hasta 5 contra 5.']],
@@ -83,7 +83,7 @@ function ficha(k){
   document.documentElement.classList.add('mb60-quieto');d.showModal();d.scrollTop=0;t.focus({preventScroll:true});
 }
 function init(){
-  const g=$('.mb60-servers');if(!g||$('.mb60-info',g))return;const por={12203:'ffa',12208:'tdm',12204:'zom',12206:'br'};
+  const g=$('.mb60-servers');if(!g||$('.mb60-info',g))return;const por={12203:'ffa',12202:'tdm',12204:'zom',12206:'br'};
   for(const c of $$('.mb60-server',g)){const k=por[($('.mb60-ip code',c)?.textContent||'').split(':')[1]];if(!k)continue;
     const b=boton('Cómo se juega y cómo se gana',()=>ficha(k),undefined,'mb60-info');b.setAttribute('aria-label','Cómo se juega y cómo se gana: '+F[k].nombre);$('.mb60-ip',c).before(b);
     c.classList.add('mb60-tocable');c.addEventListener('click',e=>{if(!e.target.closest('.mb60-ip,button,a,.player-link')&&!String(getSelection()))ficha(k);});}
