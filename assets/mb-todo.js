@@ -1158,7 +1158,7 @@ const F={
    ['Qué suma en la página',['Tiene su propio ranking en **Duelo por Equipos**. No mezcla victorias con el ranking de Todos contra Todos, pero sí suma para tu grado.']],
    ['Reglas',['No dispares a tus compañeros a propósito.',CONDUCTA]]],
   ver:['sabados','Ver el ranking'],otra:['ffa','Todos contra Todos']},
- zom:{nombre:'Zombis',puerto:12204,foto:'assets/mapas/mohdm6.webp',lema:'Todos juntos contra los zombis.',
+ zom:{nombre:'Zombis',video:'zombis',puerto:12204,foto:'assets/mapas/mohdm6.webp',lema:'Todos juntos contra los zombis.',
   datos:[['Meta','superar la ronda 10'],['Empezás con','Colt y 500 puntos'],['Mapas','7 originales']],
   partes:[
    ['Qué es',['Acá los jugadores son un solo equipo. Cada ronda vienen más zombis y más fuertes.']],
@@ -1169,7 +1169,7 @@ const F={
    ['Qué suma en la página',['Queda la ronda más alta a la que llegaste en cada mapa, si jugaste al menos la mitad de las rondas. No suma al ranking general.']],
    ['Reglas',['Entre compañeros no hay daño.',CONDUCTA]]],
   ver:['zombis','Ver récords']},
- br:{nombre:'Battle Royale',puerto:12206,foto:'assets/mapas/mohdm3.webp',lema:'Una sola vida. Queda uno en pie.',
+ br:{nombre:'Battle Royale',video:'battle-royale',puerto:12206,foto:'assets/mapas/mohdm3.webp',lema:'Una sola vida. Queda uno en pie.',
   datos:[['Vidas','1'],['Salud','500'],['Empezás con','pistola']],
   partes:[
    ['Qué es',['Todos saltan de un avión y pelean hasta que queda uno solo. Hay 10 bots, así que podés jugar a cualquier hora.']],
@@ -1191,12 +1191,14 @@ const F={
 };
 const rico=(t,p)=>t.split('**').forEach((x,i)=>x&&(i%2?el('b','',x,p):p.append(x)));
 let abierta=null;
-function ficha(k){
+function ficha(k,verVideo){
   abierta?.close();const f=F[k],d=el('dialog','mb60-dialogo mb60-ficha',undefined,document.body);abierta=d;d.setAttribute('aria-labelledby','mb60-ficha-t');
   d.addEventListener('close',()=>{d.remove();if(abierta===d)abierta=null;if(!$('dialog[open]'))document.documentElement.classList.remove('mb60-quieto');});d.addEventListener('click',e=>{if(e.target===d)d.close();});
   const c=el('header','',undefined,d);c.style.backgroundImage='linear-gradient(#08090b55,#111417),url("'+f.foto+'")';const t=el('h2','','=MB= '+f.nombre,c);t.id='mb60-ficha-t';t.tabIndex=-1;el('p','',f.lema,c);
   const x=boton('×',()=>d.close(),c,'mb60-x');x.setAttribute('aria-label','Cerrar');
   const q=el('div','mb60-ficha-cuerpo',undefined,d),n=el('dl','mb60-ficha-datos',undefined,q);for(const [r,v] of f.datos){const e=el('div','',undefined,n);el('dt','',r,e);el('dd','',v,e);}
+  /* video del server: no se baja hasta que lo tocan */
+  if(f.video){const s=el('section','mb60-video',undefined,q);el('h3','','Míralo en acción',s);const v=el('video','',undefined,s);v.controls=true;v.playsInline=true;v.preload='none';v.poster='assets/videos/'+f.video+'.jpg';v.src='assets/videos/'+f.video+'.mp4';v.setAttribute('aria-label','Video de '+f.nombre);el('p','','Escenas recreadas con inteligencia artificial.',s);d.addEventListener('close',()=>v.pause());}
   /* quien esta jugando: se actualiza sola mientras la ficha esta abierta */
   const j=el('section','mb60-ahora',undefined,q);el('h3','','Jugando ahora',j);const jl=el('div','',undefined,j);jl.setAttribute('aria-live','polite');let visto='';
   const ahora=()=>{const v=window.mb60Jugando?.[k],l=v?.l||[],s=(v?.est||'')+'|'+l.join('|');if(s===visto)return;visto=s;jl.replaceChildren();if(l.length){const u=el('ul','mb60-nombres',undefined,jl);l.forEach(n=>el('li','',n,u));}else el('p','',v?.est==='Apagado'?'El servidor está apagado.':v?.est==='Encendido'?'No hay nadie en este momento.':'Todavía no hay datos.',jl);};ahora();const reloj=setInterval(ahora,3000);d.addEventListener('close',()=>clearInterval(reloj));
@@ -1205,11 +1207,13 @@ function ficha(k){
   const cp=boton('Copiar',async()=>{try{await navigator.clipboard.writeText(o);cp.textContent='¡Copiado!';}catch{const r=document.createRange();r.selectNodeContents($('code',z));getSelection().removeAllRanges();getSelection().addRange(r);cp.textContent='Copialo a mano';}setTimeout(()=>cp.textContent='Copiar',2000);},z);
   const a=el('div','mb60-acciones',undefined,q);if(f.ver)boton(f.ver[1],()=>{d.close();activateTab(f.ver[0]);scrollTo({top:0});},a,'fuerte');if(f.otra)boton(f.otra[1],()=>ficha(f.otra[0]),a);boton('Cerrar',()=>d.close(),a);
   document.documentElement.classList.add('mb60-quieto');d.showModal();d.scrollTop=0;t.focus({preventScroll:true});
+  if(verVideo){const s=$('.mb60-video',d),v=$('video',d);if(v){d.scrollTop=s.getBoundingClientRect().top-d.getBoundingClientRect().top-12;v.focus({preventScroll:true});v.play().catch(()=>{});}}
 }
 function init(){
   const g=$('.mb60-servers');if(!g||$('.mb60-info',g))return;const por={12203:'ffa',12205:'tdm',12204:'zom',12206:'br'};
   for(const c of $$('.mb60-server',g)){const k=por[($('.mb60-ip code',c)?.textContent||'').split(':')[1]];if(!k)continue;
     const b=boton('Cómo se juega y cómo se gana',()=>ficha(k),undefined,'mb60-info');b.setAttribute('aria-label','Cómo se juega y cómo se gana: '+F[k].nombre);$('.mb60-ip',c).before(b);
+    if(F[k].video){const w=boton('▶ Ver video',()=>ficha(k,true),undefined,'mb60-info mb60-ver');w.setAttribute('aria-label','Ver el video de '+F[k].nombre);b.before(w);}
     c.classList.add('mb60-tocable');c.addEventListener('click',e=>{if(!e.target.closest('.mb60-ip,button,a,.player-link')&&!String(getSelection()))ficha(k);});}
   const nota=$('#mb60-nota'),o=el('div','mb60-otros');el('span','','A pedido:',o);boton('Duelos 1 vs 1',()=>ficha('due'),o);(nota||g).after(o);
   const h=el('p','mb60-nota mb60-guia','Estos cuatro servidores están prendidos todos los días. Tocá uno para ver qué es, cómo se juega y cómo se gana.');g.before(h);

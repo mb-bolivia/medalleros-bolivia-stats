@@ -11,3 +11,6 @@ html.mb60-quieto{overflow:hidden}
 .mb60-entrar .mb60-ip{margin-top:10px;border:1px solid var(--line);background:#0c0e10}.mb60-entrar code{overflow-wrap:anywhere}.mb60-ficha .mb60-acciones{margin-top:20px}
 @media(max-width:800px){.mb60-ficha>header{padding:56px 16px 16px}.mb60-ficha>header h2{font-size:22px;padding-right:0}.mb60-ficha-cuerpo{padding:2px 16px 18px}.mb60-ficha-datos dd{font-size:14.5px}}
 .mb60-ficha ul.mb60-nombres{display:flex;flex-wrap:wrap;gap:8px;padding:0;list-style:none}.mb60-ficha .mb60-nombres li{margin:0!important;padding:5px 11px;border:1px solid #5cc97b66;background:#5cc97b14;color:#e9f6ec;overflow-wrap:anywhere}
+/* video del server dentro de la ficha */
+.mb60-video video{display:block;width:auto;max-width:100%;height:min(68vh,620px);aspect-ratio:9/16;margin:0 auto;background:#000;border:1px solid var(--line)}.mb60-ficha .mb60-video p{margin-top:8px;text-align:center;font-size:13px;color:#a9adaf}
+.mb60-info.mb60-ver{background:#e7bc64!important;border-color:#e7bc64!important;color:#14110a!important;font-weight:800}
