@@ -65,7 +65,7 @@ function aparteVivo(d,id){
 function servidores(p){
   const s=bloque(p,'Servidores'),g=el('div','mb60-servers',undefined,s);
   tarjeta(g,{id:'ffa',nombre:'=MB= Todos contra Todos',rotulo:'Mapa actual',mapa:'Consultando…',foto:'assets/arte/mapa-ciudad-v1.webp',puerto:12203,datos:[['Jug','Jugadores','—'],['Modo','Modo','FFA'],['Est','Estado','…']]});
-  tarjeta(g,{id:'tdm',nombre:'=MB= Duelo por Equipos',rotulo:'Mapa actual',mapa:'Consultando…',foto:'assets/arte/tdm-sabados-v2.webp',puerto:12202,datos:[['Jug','Jugadores','—'],['Modo','Modo','TDM'],['Est','Estado','…']]});vivo.tdmCaja=g.lastElementChild;vivo.tdmCaja.hidden=true;
+  tarjeta(g,{id:'tdm',nombre:'=MB= Duelo por Equipos',rotulo:'Mapa actual',mapa:'Consultando…',foto:'assets/arte/tdm-sabados-v2.webp',puerto:12205,datos:[['Jug','Jugadores','—'],['Modo','Modo','TDM'],['Est','Estado','…']]});vivo.tdmCaja=g.lastElementChild;vivo.tdmCaja.hidden=true;
   tarjeta(g,{id:'zom',nombre:'=MB= Zombis',rotulo:'Mapa actual',mapa:'Consultando…',foto:'assets/mapas/mohdm6.webp',puerto:12204,datos:[['Jug','Jugadores','—'],['Ron','Ronda','—'],['Est','Estado','…']]});
   tarjeta(g,{id:'br',nombre:'=MB= Battle Royale',rotulo:'Mapa actual',mapa:'Consultando…',foto:'assets/mapas/mohdm3.webp',puerto:12206,datos:[['Jug','Jugadores','—'],['Modo','Modo','1 vida'],['Est','Estado','…']]});vivo.brCaja=g.lastElementChild;vivo.brCaja.hidden=true;
   const v=el('p','mb60-nota','Abrí la consola del juego y escribí: connect y la IP.',s);v.id='mb60-nota';
@@ -138,7 +138,7 @@ function cortar(caja,n,nombre){
   const poner=v=>{caja.classList.toggle('mb60-corta',v);b.textContent=v?'Ver '+nombre+' ('+filas()+')':'Ver menos';b.setAttribute('aria-expanded',String(!v));};poner(true);PEST.cortas.push({poner,panel:caja.closest('.panel')});
 }
 function pestanas(){
-  ipSuelta('guia','Servidor principal',12203);ipSuelta('zombis','Servidor de Zombis',12204);ipSuelta('duelospriv','Servidor de Duelos',12205);ipSuelta('sabados','Servidor por equipos',12202);
+  ipSuelta('guia','Servidor principal',12203);ipSuelta('zombis','Servidor de Zombis',12204);ipSuelta('duelospriv','Servidor de Duelos',12202);ipSuelta('sabados','Servidor por equipos',12205);
   maestros();const z=$('#panel-zombis'),d=$('#panel-duelospriv');
   if(z)plegar('Cómo se juega y cómo se cuenta',$('.torneo-intro',z));
   if(d){plegar('Cómo es un duelo y qué se cuenta',$('.torneo-intro',d),$$(':scope>.torneo-day-card',d).find(x=>/Cómo es un duelo/.test(x.textContent.slice(0,40))));plegar('Mapa por mapa',$$(':scope>div',d).find(x=>/Mapa por mapa/.test(x.textContent.slice(0,40))));}

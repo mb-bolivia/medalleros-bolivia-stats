@@ -80,7 +80,7 @@ try{
    <div class="mb8-kpis">${[[nums[0]||'—','Jugadores','👥','registrados'],[nums[3]||'—','Mapas','🗺️','jugados'],[nums[2]||'—','Kills','☠️','totales'],[nums[4]||'—','Logros','🏅','disponibles'],[nums[1]||'—','Verificados','✅','por admin']].map(([n,l,ic,t])=>`<div class="mb8-kpi"><div class="ic">${ic}</div><div><div class="n">${esc(Number(String(n).replace(/[^\d]/g,'')||n).toLocaleString('es-BO'))}</div><div class="lab">${l}</div><div class="tiny">${t}</div></div></div>`).join('')}</div>
    <div class="mb8-grid"><div class="mb8-card"><div class="mb8-hd"><b>🏆 Top 3 del ranking</b><button data-mbtab="ranking">Ver ranking completo →</button></div><div class="mb8-podium">${medals.map((p,i)=>`<div class="mb8-medal ${order[i]} player-link" data-player="${esc(p.name)}"><div class="mb8-face" style="background-image:url('${avatarFor(p.name)}')"></div><div class="rank">#${p.rank}</div><strong>${esc(p.name)}</strong><span>Victorias ${esc(p.wins)} · K/D ${esc(p.kd)}</span></div>`).join('')}</div></div>
    <div class="mb8-card"><div class="mb8-hd"><b>📊 Ranking general</b><button data-mbtab="ranking">Ver todos los jugadores →</button></div><div class="mb8-rank-wrap"><table class="mb8-rank-table"><thead><tr><th>#</th><th>Jugador</th><th>Victorias</th><th>K/D</th><th>Win%</th></tr></thead><tbody>${players.slice(0,10).map(p=>`<tr><td>${p.rank}</td><td><div class="pl"><span class="mb8-mini-face" style="background-image:url('${avatarFor(p.name)}')"></span><span class="player-link" data-player="${esc(p.name)}">${esc(p.name)}</span></div></td><td>${esc(p.wins)}</td><td>${esc(p.kd)}</td><td>${esc(p.win)}</td></tr>`).join('')}</tbody></table></div></div>
-   <div class="mb8-card"><div class="mb8-hd"><b>🕘 Actividad y comunidad</b><button data-mbtab="sabados">Explorar →</button></div><div class="mb8-log"><div class="entry"><div><strong>Servidor MOHAA Bolivia</strong><br><span>190.181.28.38:12203</span></div><span class="mb8-badge">=MB=</span></div><div class="entry"><div><strong>Duelo por Equipos (TDM)</strong><br><span>Allies vs Axis todos los días</span></div><span class="mb8-badge">12202</span></div><div class="entry"><div><strong>Historial de duelos</strong><br><span>Compara enfrentamientos</span></div><span class="mb8-badge">VS</span></div><div class="entry"><div><strong>Logros y premios</strong><br><span>Consulta el progreso</span></div><span class="mb8-badge">🏅</span></div></div><p class="mb8-note">Cada pestaña conserva sus datos originales; esta capa mejora solo la presentación.</p></div></div>
+   <div class="mb8-card"><div class="mb8-hd"><b>🕘 Actividad y comunidad</b><button data-mbtab="sabados">Explorar →</button></div><div class="mb8-log"><div class="entry"><div><strong>Servidor MOHAA Bolivia</strong><br><span>190.181.28.38:12203</span></div><span class="mb8-badge">=MB=</span></div><div class="entry"><div><strong>Duelo por Equipos (TDM)</strong><br><span>Allies vs Axis todos los días</span></div><span class="mb8-badge">12205</span></div><div class="entry"><div><strong>Historial de duelos</strong><br><span>Compara enfrentamientos</span></div><span class="mb8-badge">VS</span></div><div class="entry"><div><strong>Logros y premios</strong><br><span>Consulta el progreso</span></div><span class="mb8-badge">🏅</span></div></div><p class="mb8-note">Cada pestaña conserva sus datos originales; esta capa mejora solo la presentación.</p></div></div>
    <div class="mb8-bottom"><div class="mb8-card"><div class="mb8-hd"><b>🪖 Duelo por equipos</b><button data-mbtab="sabados">Ver torneo →</button></div><div class="mb8-sat"><div class="mb8-sat-image" aria-label="Duelo por Equipos"></div><div><h3>Duelo por Equipos (TDM)</h3><p>Todos los días se juega Allies vs Axis por equipos: jornadas, marcador Aliados vs Eje y ranking de jugadores.</p><button class="home-btn primary" data-mbtab="sabados">Ver Duelo por Equipos</button></div></div></div>
    <div class="mb8-card"><div class="mb8-hd"><b>🔫 Estadísticas por armas</b><button data-mbtab="armas">Ver armas →</button></div><div class="mb8-bars"><div class="mb8-donut"></div><div class="mb8-weapon-lines"><div class="line"><span>Ranking por arma</span><strong>Disponible</strong></div><div class="line"><span>Kills de cada arma</span><strong>Disponible</strong></div><div class="line"><span>Jugador destacado</span><strong>Disponible</strong></div><div class="line"><span>Comparación histórica</span><strong>Disponible</strong></div></div></div><p class="mb8-note">El gráfico circular es decorativo. Los datos reales se consultan en la pestaña Armas.</p></div>
    <div class="mb8-card"><div class="mb8-hd"><b>📈 Rendimiento competitivo</b><button data-mbtab="ranking">Ver ranking →</button></div><div class="mb8-chart"><svg viewBox="0 0 300 180" role="img" aria-label="Ilustración de un gráfico de progreso, no datos reales"><g stroke="#2a3a49" stroke-width="1"><path d="M20 20V151H291M20 54H291M20 87H291M20 120H291"/></g><polyline points="20,143 59,128 98,135 137,98 176,110 215,77 254,84 291,39" fill="none" stroke="#e7bc67" stroke-width="3"/><g fill="#e7bc67"><circle cx="20" cy="143" r="4"/><circle cx="98" cy="135" r="4"/><circle cx="176" cy="110" r="4"/><circle cx="291" cy="39" r="4"/></g></svg></div><p class="mb8-note">Visual de progreso ilustrativo. El K/D real se mantiene en el ranking y en cada perfil.</p></div></div>`;
@@ -850,7 +850,7 @@ function aparteVivo(d,id){
 function servidores(p){
   const s=bloque(p,'Servidores'),g=el('div','mb60-servers',undefined,s);
   tarjeta(g,{id:'ffa',nombre:'=MB= Todos contra Todos',rotulo:'Mapa actual',mapa:'Consultando…',foto:'assets/arte/mapa-ciudad-v1.webp',puerto:12203,datos:[['Jug','Jugadores','—'],['Modo','Modo','FFA'],['Est','Estado','…']]});
-  tarjeta(g,{id:'tdm',nombre:'=MB= Duelo por Equipos',rotulo:'Mapa actual',mapa:'Consultando…',foto:'assets/arte/tdm-sabados-v2.webp',puerto:12202,datos:[['Jug','Jugadores','—'],['Modo','Modo','TDM'],['Est','Estado','…']]});vivo.tdmCaja=g.lastElementChild;vivo.tdmCaja.hidden=true;
+  tarjeta(g,{id:'tdm',nombre:'=MB= Duelo por Equipos',rotulo:'Mapa actual',mapa:'Consultando…',foto:'assets/arte/tdm-sabados-v2.webp',puerto:12205,datos:[['Jug','Jugadores','—'],['Modo','Modo','TDM'],['Est','Estado','…']]});vivo.tdmCaja=g.lastElementChild;vivo.tdmCaja.hidden=true;
   tarjeta(g,{id:'zom',nombre:'=MB= Zombis',rotulo:'Mapa actual',mapa:'Consultando…',foto:'assets/mapas/mohdm6.webp',puerto:12204,datos:[['Jug','Jugadores','—'],['Ron','Ronda','—'],['Est','Estado','…']]});
   tarjeta(g,{id:'br',nombre:'=MB= Battle Royale',rotulo:'Mapa actual',mapa:'Consultando…',foto:'assets/mapas/mohdm3.webp',puerto:12206,datos:[['Jug','Jugadores','—'],['Modo','Modo','1 vida'],['Est','Estado','…']]});vivo.brCaja=g.lastElementChild;vivo.brCaja.hidden=true;
   const v=el('p','mb60-nota','Abrí la consola del juego y escribí: connect y la IP.',s);v.id='mb60-nota';
@@ -923,7 +923,7 @@ function cortar(caja,n,nombre){
   const poner=v=>{caja.classList.toggle('mb60-corta',v);b.textContent=v?'Ver '+nombre+' ('+filas()+')':'Ver menos';b.setAttribute('aria-expanded',String(!v));};poner(true);PEST.cortas.push({poner,panel:caja.closest('.panel')});
 }
 function pestanas(){
-  ipSuelta('guia','Servidor principal',12203);ipSuelta('zombis','Servidor de Zombis',12204);ipSuelta('duelospriv','Servidor de Duelos',12205);ipSuelta('sabados','Servidor por equipos',12202);
+  ipSuelta('guia','Servidor principal',12203);ipSuelta('zombis','Servidor de Zombis',12204);ipSuelta('duelospriv','Servidor de Duelos',12202);ipSuelta('sabados','Servidor por equipos',12205);
   maestros();const z=$('#panel-zombis'),d=$('#panel-duelospriv');
   if(z)plegar('Cómo se juega y cómo se cuenta',$('.torneo-intro',z));
   if(d){plegar('Cómo es un duelo y qué se cuenta',$('.torneo-intro',d),$$(':scope>.torneo-day-card',d).find(x=>/Cómo es un duelo/.test(x.textContent.slice(0,40))));plegar('Mapa por mapa',$$(':scope>div',d).find(x=>/Mapa por mapa/.test(x.textContent.slice(0,40))));}
@@ -1148,7 +1148,7 @@ const F={
    ['Qué suma en la página',['Cada victoria sube tu puesto en el **Ranking**.','Para tu grado: 1 punto por baja a un jugador real, 20 por mapa ganado, 10 por hacer explotar una bomba y 15 por desactivarla.']],
    ['Reglas',[CONDUCTA,'Verificá tu nick: sin verificar, tu perfil deja de mostrarse cuando vence el plazo.']]],
   ver:['ranking','Ver el ranking'],otra:['tdm','¿Y por equipos?']},
- tdm:{nombre:'Duelo por Equipos',puerto:12202,foto:'assets/arte/tdm-sabados-v2.webp',lema:'Aliados contra Eje. Todos los días.',
+ tdm:{nombre:'Duelo por Equipos',puerto:12205,foto:'assets/arte/tdm-sabados-v2.webp',lema:'Aliados contra Eje. Todos los días.',
   datos:[['Meta','100 bajas'],['Tiempo','10 min por mapa'],['Equipos','Aliados y Eje']],
   partes:[
    ['Qué es',['Dos equipos enfrentados, en su propio servidor. Los bots completan hasta 5 contra 5.']],
@@ -1178,7 +1178,7 @@ const F={
    ['Cómo se gana',['Gana **el último que queda con vida**. Después empieza otra partida en el mapa siguiente.']],
    ['Reglas',['Si te matan, mirás hasta que termine la partida y entrás solo en la siguiente.','Podés entrar a una partida empezada durante el primer minuto. Después, esperás la próxima.','Cada uno juega solo: no hay equipos.',CONDUCTA]],
    ['Qué suma en la página',['Por ahora nada: no cambia tu ranking ni tu grado.']]]},
- due:{nombre:'Duelos 1 vs 1',puerto:12205,foto:'assets/arte/duelos-1v1-v1.webp',lema:'Dos jugadores, mano a mano. Se prende a pedido.',
+ due:{nombre:'Duelos 1 vs 1',puerto:12202,foto:'assets/arte/duelos-1v1-v1.webp',lema:'Dos jugadores, mano a mano. Se prende a pedido.',
   datos:[['Meta','15 bajas'],['Tiempo','10 min por mapa'],['Mapas','11 chicos']],
   partes:[
    ['Qué es',['Un servidor aparte para resolverlo entre dos. Juegan solo los habilitados; los demás pueden entrar a mirar.']],
@@ -1207,7 +1207,7 @@ function ficha(k){
   document.documentElement.classList.add('mb60-quieto');d.showModal();d.scrollTop=0;t.focus({preventScroll:true});
 }
 function init(){
-  const g=$('.mb60-servers');if(!g||$('.mb60-info',g))return;const por={12203:'ffa',12202:'tdm',12204:'zom',12206:'br'};
+  const g=$('.mb60-servers');if(!g||$('.mb60-info',g))return;const por={12203:'ffa',12205:'tdm',12204:'zom',12206:'br'};
   for(const c of $$('.mb60-server',g)){const k=por[($('.mb60-ip code',c)?.textContent||'').split(':')[1]];if(!k)continue;
     const b=boton('Cómo se juega y cómo se gana',()=>ficha(k),undefined,'mb60-info');b.setAttribute('aria-label','Cómo se juega y cómo se gana: '+F[k].nombre);$('.mb60-ip',c).before(b);
     c.classList.add('mb60-tocable');c.addEventListener('click',e=>{if(!e.target.closest('.mb60-ip,button,a,.player-link')&&!String(getSelection()))ficha(k);});}

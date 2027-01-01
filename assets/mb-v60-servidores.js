@@ -24,7 +24,7 @@ const F={
    ['Qué suma en la página',['Cada victoria sube tu puesto en el **Ranking**.','Para tu grado: 1 punto por baja a un jugador real, 20 por mapa ganado, 10 por hacer explotar una bomba y 15 por desactivarla.']],
    ['Reglas',[CONDUCTA,'Verificá tu nick: sin verificar, tu perfil deja de mostrarse cuando vence el plazo.']]],
   ver:['ranking','Ver el ranking'],otra:['tdm','¿Y por equipos?']},
- tdm:{nombre:'Duelo por Equipos',puerto:12202,foto:'assets/arte/tdm-sabados-v2.webp',lema:'Aliados contra Eje. Todos los días.',
+ tdm:{nombre:'Duelo por Equipos',puerto:12205,foto:'assets/arte/tdm-sabados-v2.webp',lema:'Aliados contra Eje. Todos los días.',
   datos:[['Meta','100 bajas'],['Tiempo','10 min por mapa'],['Equipos','Aliados y Eje']],
   partes:[
    ['Qué es',['Dos equipos enfrentados, en su propio servidor. Los bots completan hasta 5 contra 5.']],
@@ -54,7 +54,7 @@ const F={
    ['Cómo se gana',['Gana **el último que queda con vida**. Después empieza otra partida en el mapa siguiente.']],
    ['Reglas',['Si te matan, mirás hasta que termine la partida y entrás solo en la siguiente.','Podés entrar a una partida empezada durante el primer minuto. Después, esperás la próxima.','Cada uno juega solo: no hay equipos.',CONDUCTA]],
    ['Qué suma en la página',['Por ahora nada: no cambia tu ranking ni tu grado.']]]},
- due:{nombre:'Duelos 1 vs 1',puerto:12205,foto:'assets/arte/duelos-1v1-v1.webp',lema:'Dos jugadores, mano a mano. Se prende a pedido.',
+ due:{nombre:'Duelos 1 vs 1',puerto:12202,foto:'assets/arte/duelos-1v1-v1.webp',lema:'Dos jugadores, mano a mano. Se prende a pedido.',
   datos:[['Meta','15 bajas'],['Tiempo','10 min por mapa'],['Mapas','11 chicos']],
   partes:[
    ['Qué es',['Un servidor aparte para resolverlo entre dos. Juegan solo los habilitados; los demás pueden entrar a mirar.']],
@@ -83,7 +83,7 @@ function ficha(k){
   document.documentElement.classList.add('mb60-quieto');d.showModal();d.scrollTop=0;t.focus({preventScroll:true});
 }
 function init(){
-  const g=$('.mb60-servers');if(!g||$('.mb60-info',g))return;const por={12203:'ffa',12202:'tdm',12204:'zom',12206:'br'};
+  const g=$('.mb60-servers');if(!g||$('.mb60-info',g))return;const por={12203:'ffa',12205:'tdm',12204:'zom',12206:'br'};
   for(const c of $$('.mb60-server',g)){const k=por[($('.mb60-ip code',c)?.textContent||'').split(':')[1]];if(!k)continue;
     const b=boton('Cómo se juega y cómo se gana',()=>ficha(k),undefined,'mb60-info');b.setAttribute('aria-label','Cómo se juega y cómo se gana: '+F[k].nombre);$('.mb60-ip',c).before(b);
     c.classList.add('mb60-tocable');c.addEventListener('click',e=>{if(!e.target.closest('.mb60-ip,button,a,.player-link')&&!String(getSelection()))ficha(k);});}
